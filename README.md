@@ -32,7 +32,7 @@ git clone https://github.com/maryammahmoudi1993/Smile_detection_deep_VGG16.git
 cd Smile_detection_deep_VGG16
 python -m venv .venv && source .venv/bin/activate      # Python 3.13 was tested
 pip install -r requirements.txt
-python -m pytest -q                                   # smoke tests, then every notebook (about 30 minutes in total)
+python -m pytest -q                                   # smoke tests, then every notebook (about 30 minutes on a laptop, longer on a small machine)
 jupyter lab notebooks/                                # or open the notebooks in Colab with the badges above
 ```
 
