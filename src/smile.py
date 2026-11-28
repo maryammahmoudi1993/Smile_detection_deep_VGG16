@@ -235,11 +235,11 @@ def plot_mean_faces(images, labels):
     return fig
 
 
-def plot_vgg16_idea(trainable_from=5):
+def plot_vgg16_idea():
     """VGG16 as five convolution blocks, and which blocks are frozen (keep the ImageNet weights) in each step of transfer learning."""
     blocks = ["block1\n64 filters", "block2\n128", "block3\n256", "block4\n512", "block5\n512"]
     steps = [("from scratch (no transfer)", [0] * 5), ("step 1: frozen features + new head", [1] * 5),
-             ("step 2: unlock block 5", [1, 1, 1, 1, 0])]
+             ("step 2: unlock blocks 4 and 5", [1, 1, 1, 0, 0])]
     fig, ax = plt.subplots(figsize=(9, 3.2))
     for r, (title, frozen) in enumerate(steps):
         y = 2 - r
