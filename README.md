@@ -6,7 +6,9 @@
 [![Open notebook 01 in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/maryammahmoudi1993/Smile_detection_deep_VGG16/blob/main/notebooks/01_the_data_the_split_and_a_baseline.ipynb)
 [![Open notebook 02 in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/maryammahmoudi1993/Smile_detection_deep_VGG16/blob/main/notebooks/02_transfer_learning_with_vgg16_step_by_step.ipynb)
 
-> **Status: in progress.** Notebooks 01 and 02 are ready. A look inside the model (which pixels matter) and a final polish are planned.
+> **Status: complete for now.** Notebooks 01 and 02 are ready and checked by CI. Looking inside the fine-tuned model (which pixels matter) is **not** done here; the sibling project below shows how to do it and, above all, how to *test* a heat map.
+
+**Part of one computer-vision story** with the sibling project [Face-Expression](https://github.com/maryammahmoudi1993/Face-Expression): that project asks the 7-class version of the question (angry, happy, sad ...) on synthetic cartoon faces and tests Grad-CAM with three checks (pointing, randomisation, occlusion). Smiling or not is its two-class special case; the lessons here (an honest split, transfer learning, intervals) and there (a fair model comparison, testing an explanation) belong together.
 
 ## Who this is for
 
@@ -37,6 +39,19 @@ jupyter lab notebooks/                                # or open the notebooks in
 ```
 
 On Colab, TensorFlow is already installed; a notebook downloads the repository by itself. The VGG16 weights (58 MB) are downloaded by Keras on first use.
+
+## Where each idea lives in the code
+
+| Idea | Where |
+|---|---|
+| reading the pictures straight from the zip, nothing extracted | `load_images` in `src/smile.py` |
+| split by group of identical files and by class | `make_split`, `duplicate_groups` |
+| the repaired 2022 network | `build_small_cnn` |
+| VGG16 without its dense layers, ImageNet weights | `vgg16_base` |
+| step 1: frozen features and a new head | `vgg_features`, `build_feature_head` |
+| step 2: fine-tuning the last blocks with a small learning rate | `build_finetune_model` |
+| accuracy interval, paired bootstrap, confusion matrix | `wilson_interval`, `bootstrap_accuracy_difference`, `confusion` |
+| figures (averages, never photographs) | `plot_mean_faces`, `plot_vgg16_idea`, `plot_curves`, `plot_conclusion` |
 
 ## Contents
 
@@ -87,7 +102,7 @@ See [`legacy/ABOUT.md`](legacy/ABOUT.md) for the evidence behind each line.
 
 - **These are pictures of real people.** As far as I can tell they come from web photographs and the people did not agree to this use. The notebooks therefore never show an individual photograph; the figures show averages and numbers.
 - **Terms of the data are not verified.** The zip has no licence or source statement, and I could not trace its origin (see [`data/README.md`](data/README.md)). I added no new copy of any picture. The zip itself has been in this repository since 2022 and remains in its history; whether to remove it is a decision for the repository owner. Use the data for study and research only, and check the original terms before you reuse or redistribute it.
-- **A smile classifier is not an emotion reader.** It maps pixel patterns in small crops to a label that someone assigned. Smiling does not mean being happy, and models like this can fail unevenly across ages, skin tones, cameras, lighting, face shapes and cultures; I did not measure any of that because the data carry no such information, so no claim of fairness is made.
+- **A smile classifier is not an emotion reader** (see also the ethics note of [Face-Expression](https://github.com/maryammahmoudi1993/Face-Expression), which deals with the broader problem of recognising expressions). It maps pixel patterns in small crops to a label that someone assigned. Smiling does not mean being happy, and models like this can fail unevenly across ages, skin tones, cameras, lighting, face shapes and cultures; I did not measure any of that because the data carry no such information, so no claim of fairness is made.
 - **Do not use it for decisions about people** (hiring, monitoring, grading, surveillance). This is a teaching project on a small, unvetted data set.
 
 ## Limitations
@@ -96,7 +111,7 @@ See [`legacy/ABOUT.md`](legacy/ABOUT.md) for the evidence behind each line.
 - We do not know whether the same person appears in train and test (the file names carry no identity), which would make all numbers optimistic.
 - The enlargement of 64 x 64 pictures to 128 x 128 adds no information; it only suits VGG16's filters.
 - Settings were chosen on the validation set after several trials (above); the test numbers of the transfer models may be slightly optimistic.
-- I did not look inside the models (for example with Grad-CAM); a high accuracy does not show *what* the network used.
+- I did not look inside the models (for example with Grad-CAM); a high accuracy does not show *what* the network used. The sibling project [Face-Expression](https://github.com/maryammahmoudi1993/Face-Expression) shows Grad-CAM and how to test it on synthetic faces (there, the heat maps turned out to be only a rough guide); I have not repeated that on the real pictures here, because showing heat maps over real faces would mean showing the faces.
 
 ## Further reading
 
